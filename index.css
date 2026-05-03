@@ -1,0 +1,156 @@
+:root {
+  --bg: #0c0c0c;
+  --card: #161616;
+  --border: rgba(255, 255, 255, 0.07);
+  --text: #efefef;
+  --muted: #808080;
+  --victoria: #0098D4;
+}
+
+.theme-light {
+  --bg: #eef0f3;
+  --card: #ffffff;
+  --border: rgba(0, 0, 0, 0.07);
+  --text: #111111;
+  --muted: #666666;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100vh;
+  width: 100vw;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.8s ease, color 0.5s ease;
+}
+
+#root { height: 100%; width: 100%; }
+
+.main-grid {
+  display: grid;
+  grid-template-rows: auto 1fr 1fr 165px;
+  height: 100vh;
+  padding: 18px;
+  padding-bottom: max(18px, env(safe-area-inset-bottom));
+  gap: 14px;
+}
+
+.dashboard-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 2px 16px rgba(0, 0, 0, 0.1);
+  transition: background 0.8s ease, border-color 0.5s ease;
+}
+
+.victoria-card {
+  border-bottom: 5px solid var(--victoria) !important;
+}
+
+.text-secondary { color: var(--muted); }
+
+/* Typography */
+.clock-time {
+  font-size: 4.8rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.card-label {
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Bus */
+.bus-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 14px;
+}
+
+.bus-badge {
+  background: #dc2626;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 5px;
+  min-width: 52px;
+  text-align: center;
+  letter-spacing: 0.02em;
+}
+
+/* Sync indicator */
+.sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+.sync-ok {
+  background: #22c55e;
+  animation: pulse-dot 2.5s ease-in-out infinite;
+}
+
+.sync-err { background: #ef4444; }
+
+@keyframes pulse-dot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.85); }
+}
+
+/* Settings button */
+.settings-btn {
+  opacity: 0.18;
+  color: var(--text);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  transition: opacity 0.2s;
+}
+
+.settings-btn:hover { opacity: 1; }
+
+/* Tube status pills */
+.tube-pill-green  { background: rgba(34,197,94,0.1);  border: 1px solid rgba(34,197,94,0.3);  color: #4ade80; }
+.tube-pill-amber  { background: rgba(251,191,36,0.1); border: 1px solid rgba(251,191,36,0.3); color: #fbbf24; }
+.tube-pill-red    { background: rgba(239,68,68,0.1);  border: 1px solid rgba(239,68,68,0.3);  color: #f87171; }
+
+/* Settings modal */
+.modal-input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: var(--text);
+  font-family: 'Space Grotesk', sans-serif;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.modal-input:focus { border-color: rgba(255,255,255,0.3); }
+
+.theme-light .modal-input { background: rgba(0,0,0,0.04); }
+.theme-light .modal-input:focus { border-color: rgba(0,0,0,0.25); }
